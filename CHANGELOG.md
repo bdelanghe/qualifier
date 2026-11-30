@@ -28,6 +28,10 @@ the pre-1.0 caveat that any breaking change bumps the minor version).
   record even when a kept reply named it in `references`, so after
   compacting a resolved thread its replies resurfaced in `threads` as a new
   open thread. Such records, and the records superseding them, are now kept.
+- `compact <artifact>` compacts only that artifact's records. With the
+  default directory-level `.qual`, it previously pruned — or with
+  `--snapshot`, collapsed into epochs — the records of every other subject
+  sharing the file.
 
 ## [0.8.0] — 2026-09-25
 
