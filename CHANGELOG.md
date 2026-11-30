@@ -32,6 +32,9 @@ the pre-1.0 caveat that any breaking change bumps the minor version).
   default directory-level `.qual`, it previously pruned — or with
   `--snapshot`, collapsed into epochs — the records of every other subject
   sharing the file.
+- `review <subject>` resolves the subject relative to the current directory,
+  like `show` and `compact`; from a subdirectory (or with a `./` prefix) it
+  previously matched nothing and reported no annotations.
 
 ## [0.8.0] — 2026-09-25
 
