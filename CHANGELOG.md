@@ -35,6 +35,9 @@ the pre-1.0 caveat that any breaking change bumps the minor version).
 - `review <subject>` resolves the subject relative to the current directory,
   like `show` and `compact`; from a subdirectory (or with a `./` prefix) it
   previously matched nothing and reported no annotations.
+- `record` no longer panics on a span whose end line precedes its start
+  line (`src/a.rs:58:42`) or is 0 (`src/a.rs:1:0`); such spans are now a
+  validation error, and the span hasher returns no digest for them.
 
 ## [0.8.0] — 2026-09-25
 
