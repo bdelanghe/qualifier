@@ -24,6 +24,10 @@ the pre-1.0 caveat that any breaking change bumps the minor version).
 - Appending a record to a `.qual` file whose last line lacks its trailing
   newline (e.g. after a hand edit) no longer glues the new record onto that
   line and leaves the file unparseable; a newline is written first.
+- `compact` (prune) no longer orphans replies. It used to drop a superseded
+  record even when a kept reply named it in `references`, so after
+  compacting a resolved thread its replies resurfaced in `threads` as a new
+  open thread. Such records, and the records superseding them, are now kept.
 
 ## [0.8.0] — 2026-09-25
 
