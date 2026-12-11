@@ -2604,12 +2604,16 @@ fn run_qualifier_stdin(dir: &Path, args: &[&str], input: &str) -> (String, Strin
         .stderr(std::process::Stdio::piped())
         .spawn()
         .expect("spawn qualifier");
-    child
-        .stdin
-        .as_mut()
-        .unwrap()
-        .write_all(input.as_bytes())
-        .unwrap();
+    // A refused command (`--file` with `--stdin`) exits before reading stdin, so the write can
+    // find the pipe closed; the exit code and stderr say what happened.
+    let stdin = child.stdin.as_mut().unwrap();
+    if let Err(e) = stdin.write_all(input.as_bytes()) {
+        assert_eq!(
+            e.kind(),
+            std::io::ErrorKind::BrokenPipe,
+            "writing stdin: {e}"
+        );
+    }
     let output = child.wait_with_output().expect("wait_with_output");
     (
         String::from_utf8_lossy(&output.stdout).into_owned(),
