@@ -27,6 +27,9 @@ the pre-1.0 caveat that any breaking change bumps the minor version).
 - Appending a record to a `.qual` file whose last line lacks its trailing
   newline (e.g. after a hand edit) no longer glues the new record onto that
   line and leaves the file unparseable; a newline is written first.
+- `review <subject>` resolves the subject relative to the current directory,
+  like `show` and `compact`; from a subdirectory (or with a `./` prefix) it
+  previously matched nothing and reported no annotations.
 
 ## [0.8.0] — 2026-09-25
 
