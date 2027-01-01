@@ -27,10 +27,8 @@ jobs:
         include:
           - os: ubuntu-latest
             bash: bash
-          # macOS's system bash 3.2, even when Homebrew's bash is first on
-          # PATH; test-plugin.sh runs the wrapper and hook under the same one.
-          - os: macos-latest
-            bash: /bin/bash
+          # Hosted Macs are not used, so nothing here tries macOS's system
+          # bash 3.2. On a Mac: /bin/bash scripts/test-plugin.sh
     runs-on: ${{ matrix.os }}
     env:
       # The skill-example check runs every skill's qualifier examples
