@@ -1,4 +1,8 @@
 name: Release
+#
+# IT STOPS AT THE FIRST JOB TODAY. Hosted Macs are not used (Bobby, 2027-01-01), and this repo has no Mac runner of its
+# own. To release again: register our own Apple silicon Mac for this repo, used by this workflow only and never by a pull
+# request, then delete the `mac` job and `needs: mac`.
 
 on:
   push:
@@ -12,15 +16,27 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  mac:
+    name: a Mac runner of our own is needed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Stop
+        run: |
+          echo "::error::No release was made. The macOS build of qualifier needs a Mac to build, hosted Macs are not used, and this repo has no Mac runner of its own. The top of release.yml says what to do."
+          exit 1
+
   build:
     name: Build ${{ matrix.target }}
+    needs: mac
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - target: aarch64-apple-darwin
-            os: macos-latest
+            os: [self-hosted, macOS, ARM64]
           - target: x86_64-unknown-linux-musl
             os: ubuntu-latest
           - target: aarch64-unknown-linux-gnu
